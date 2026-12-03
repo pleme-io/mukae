@@ -86,6 +86,9 @@
     in
     base
     // {
+      checks = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system:
+        ((import "${substrate}/lib/build/rust/rust-test-checks.nix" { lib = nixpkgs.lib; }).mkRustTestChecks
+          nixpkgs.legacyPackages.${system} { root = self; }).checks);
       nixosModules.default = trio.nixosModule;
       darwinModules.default = trio.darwinModule;
       homeManagerModules.default = trio.homeManagerModule;

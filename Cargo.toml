@@ -5,6 +5,9 @@ members = [
     "mukae-greetd",
     "mukae-native", "mukae-greeter", "mukae-host", "mukae-lisp", "mukae-spec"]
 
+[workspace.metadata.substrate.tests]
+build-inputs = ["pam"]
+
 [workspace.package]
 version = "0.1.39"
 edition = "2024"
